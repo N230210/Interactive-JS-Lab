@@ -5,14 +5,13 @@ body{
 
 }
 main{
-    padding:220px;
+    padding:20px;
 }
 header{
     background-color:#70452D;
     color:white;
     text-align:center;
     padding:30px;
-    position:fixed;
     width:100%;
     margin-top:0;
     margin-left:0;
@@ -21,7 +20,6 @@ header{
 nav{
     background-color: #333;
     text-align: center;
-    position:fixed;
     width:100%;
     padding:20px;
 }
