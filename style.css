@@ -63,3 +63,16 @@ button:hover {
     padding: 20px 35px;
     border: 1px dashed #aaa;
 }
+@media (max-width:600px){
+    nav a{
+        display:block;
+
+    }
+    section{
+        width:95%;
+        padding:15px;
+    }
+    input{
+        width:90%;
+    }
+}
