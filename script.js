@@ -118,3 +118,26 @@ typewriter
     .pauseFor(1500)
     .deleteAll()
     .start();
+    particlesJS("particles-js", {
+    particles: {
+        number: {
+            value: 50
+        },
+        color: {
+            value: "#D98C60"
+        },
+        shape: {
+            type: "circle"
+        },
+        opacity: {
+            value: 0.5
+        },
+        size: {
+            value: 4
+        },
+        move: {
+            enable: true,
+            speed: 2
+        }
+    }
+});
