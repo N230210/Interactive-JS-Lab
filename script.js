@@ -2,6 +2,8 @@ console.log("Hi,you opened console");
 function explorevariables(){
     let name="campus canteen";
     const price=50;
+    var canteen = "Campus Canteen";
+    console.log("Using var:", canteen);
     console.log("canteen name:",name);
     console.log("food price:",price);
 document.getElementById("variableoutput").innerHTML=
@@ -56,6 +58,8 @@ document.querySelectorAll(".addBtn").forEach(function(button) {
 
         cart.push(name);
         total += price;
+        let gst = total * 0.05;
+        let finalTotal = total + gst;
         console.log(name);
         console.log(price);
         console.log(total);
@@ -63,7 +67,7 @@ document.querySelectorAll(".addBtn").forEach(function(button) {
             `Items: ${cart.length}`;
 
         document.getElementById("cartTotal").textContent =
-            `Total: ₹${total}`;
+        `Total: ₹${total} | GST: ₹${gst.toFixed(2)} | Final: ₹${finalTotal.toFixed(2)}`;
 
         let item = document.createElement("li");
         item.textContent = `${name} - ₹${price}`;
@@ -71,3 +75,46 @@ document.querySelectorAll(".addBtn").forEach(function(button) {
         document.getElementById("cartItems").appendChild(item);
     });
 });
+document.getElementById("orderBtn").addEventListener("click", function() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let customerName = prompt("Enter your name:");
+
+    if (customerName === null || customerName.trim() === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    let result = confirm("Do you want to confirm your order?");
+
+    if (result) {
+        alert(`Thank you ${customerName}! Your order is successful.`);
+
+        cart = [];
+        total = 0;
+
+        document.getElementById("cartCount").textContent = "Items: 0";
+        document.getElementById("cartTotal").textContent = "Total: ₹0";
+        document.getElementById("cartItems").innerHTML = "";
+    }
+});
+var typewriter = new Typewriter('#typewriter', {
+    loop: true,
+    delay: 75
+});
+
+typewriter
+    .typeString('Welcome to RGUKT Canteen!')
+    .pauseFor(1500)
+    .deleteAll()
+    .typeString('Order Your Favourite Food!')
+    .pauseFor(1500)
+    .deleteAll()
+    .typeString('Fresh Food, Happy Campus!')
+    .pauseFor(1500)
+    .deleteAll()
+    .start();
